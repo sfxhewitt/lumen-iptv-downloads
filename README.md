@@ -1,14 +1,14 @@
 # lumen-iptv-downloads
 Public downloads of LUMEN IPTV for Android TV and Fire TV. Test builds; no provider credentials included.
 
-## Latest: LUMEN 1.0.309 beta (26 Nov 2026)
+## Latest: LUMEN 1.0.318 beta (29 Nov 2026)
 
 **Download:** https://raw.githubusercontent.com/sfxhewitt/lumen-iptv-downloads/main/LUMEN.apk
 
 This link always gets the newest build, so it never needs changing. Install it over your current LUMEN and your channels, favourites and settings are kept.
 
-- Package: com.portallive.tv, version 1.0.309
-- SHA-256: `ec86961e88cd90e28d4c281462e97823102cd06eee77c01b42a7b00b544aeed3`
+- Package: com.portallive.tv, version 1.0.318
+- SHA-256: `ec05d260d391d42f270f6f0da4350bae5d236646c37794ef5ce65766a3849986`
 - Signed with the same key as the earlier betas, so it updates in place.
 
 ### Install with the Downloader app (Fire TV / Android TV)
@@ -17,7 +17,11 @@ This link always gets the newest build, so it never needs changing. Install it o
 3. Open Downloader, type **is.gd/lumeniptv** in the box (a short link to the address above), then press Go.
 4. Choose **Install** when it asks. You can delete the downloaded file afterwards.
 
-### What's new since 1.0.303
+### What's new since 1.0.309
+- **Skip the adverts in recordings.** When a recording finishes, LUMEN finds its advert breaks from the short silences UK channels like ITV, Channel 4 and Channel 5 put between adverts. In a break a Skip adverts button shows, and OK jumps you back to the programme. Settings › Recordings › Adverts can skip them for you instead, or turn it off. Recordings made before this update are checked the first time you play them.
+- **Recordings copied to Plex as TV shows.** If you copy recordings to your Plex server, they now go into show and season folders, so a TV Shows library lists them as episodes. Copies made earlier are moved there for you.
+
+### Also new since 1.0.303
 - **An anonymous install count.** Once a day LUMEN sends its version and the TV's model with a random number made on the TV, so we can see how many TVs use LUMEN and whether they're up to date. Nothing about you, your provider, your channels or what you watch. Turn it off any time in Settings › About › Count this TV.
 - **Search can't crash.** When a guide listed the same programme twice on one channel, searching for it could close LUMEN. Search now leaves out the duplicate.
 - **Pictures for kids' channels.** With LUMEN Home's Kids mode on, each children's channel on now shows a picture of the programme that's on, with the channel's logo in the corner.
