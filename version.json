@@ -1,12 +1,11 @@
 {
-  "versionCode": 309,
-  "versionName": "1.0.309",
-  "url": "https://raw.githubusercontent.com/sfxhewitt/lumen-iptv-downloads/f19d146ad04a38fec4f53b564191233e705ae39f/LUMEN.apk",
-  "size": 18716303,
-  "sha256": "ec86961e88cd90e28d4c281462e97823102cd06eee77c01b42a7b00b544aeed3",
+  "versionCode": 318,
+  "versionName": "1.0.318",
+  "url": "https://raw.githubusercontent.com/sfxhewitt/lumen-iptv-downloads/824f33adae9469c6812dfcf5fb71030d7462a40a/LUMEN.apk",
+  "size": 18731279,
+  "sha256": "ec05d260d391d42f270f6f0da4350bae5d236646c37794ef5ce65766a3849986",
   "notes": [
-    "An anonymous install count",
-    "Search can't crash",
-    "Pictures for kids' channels"
+    "Skip the adverts in recordings",
+    "Recordings copied to Plex as TV shows"
   ]
 }
