@@ -1,11 +1,11 @@
 {
-  "versionCode": 318,
-  "versionName": "1.0.318",
-  "url": "https://raw.githubusercontent.com/sfxhewitt/lumen-iptv-downloads/9a469bcbfeb0bcaf98ac0455ea7c5d16d387af60/LUMEN.apk",
-  "size": 18731279,
-  "sha256": "ec05d260d391d42f270f6f0da4350bae5d236646c37794ef5ce65766a3849986",
+  "versionCode": 338,
+  "versionName": "1.0.338",
+  "url": "https://raw.githubusercontent.com/sfxhewitt/lumen-iptv-downloads/5e7599bd03d1810f7a90bb0814602287b151614d/LUMEN.apk",
+  "size": 18735191,
+  "sha256": "33ec2df8f425075b860e095e38ee0107e5afb155b18af796f74be3d78808e3aa",
   "notes": [
-    "Skip the adverts in recordings",
-    "Recordings copied to Plex as TV shows"
+    "Adverts cut out of copies to Plex",
+    "Two live snooker matches on LUMEN Home"
   ]
 }
