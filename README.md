@@ -1,14 +1,14 @@
 # lumen-iptv-downloads
 Public downloads of LUMEN IPTV for Android TV and Fire TV. Test builds; no provider credentials included.
 
-## Latest: LUMEN 1.0.318 beta (29 Nov 2026)
+## Latest: LUMEN 1.0.338 beta (2 Dec 2026)
 
 **Download:** https://raw.githubusercontent.com/sfxhewitt/lumen-iptv-downloads/main/LUMEN.apk
 
 This link always gets the newest build, so it never needs changing. Install it over your current LUMEN and your channels, favourites and settings are kept.
 
-- Package: com.portallive.tv, version 1.0.318
-- SHA-256: `ec05d260d391d42f270f6f0da4350bae5d236646c37794ef5ce65766a3849986`
+- Package: com.portallive.tv, version 1.0.338
+- SHA-256: `33ec2df8f425075b860e095e38ee0107e5afb155b18af796f74be3d78808e3aa`
 - Signed with the same key as the earlier betas, so it updates in place.
 
 ### Install with the Downloader app (Fire TV / Android TV)
@@ -17,7 +17,11 @@ This link always gets the newest build, so it never needs changing. Install it o
 3. Open Downloader, type **is.gd/lumeniptv** in the box (a short link to the address above), then press Go.
 4. Choose **Install** when it asks. You can delete the downloaded file afterwards.
 
-### What's new since 1.0.309
+### What's new since 1.0.318
+- **Adverts cut out of copies to Plex.** If you copy recordings to your Plex server, the advert breaks LUMEN finds are now left out of the copy, so it plays straight through in Plex or any other player. Copies already on your server are cut there too, newest first. Settings › Recordings › Adverts › Off leaves them as they are.
+- **Two live snooker matches on LUMEN Home.** When two matches are on at once, LUMEN Home 1.0.156 or later shows the second one's live picture and score in its top-right panel. Each match is matched to its channel from the guide, so the score always goes with the right picture. The second picture needs two free streams on your provider.
+
+### Also new since 1.0.309
 - **Skip the adverts in recordings.** When a recording finishes, LUMEN finds its advert breaks from the short silences UK channels like ITV, Channel 4 and Channel 5 put between adverts. In a break a Skip adverts button shows, and OK jumps you back to the programme. Settings › Recordings › Adverts can skip them for you instead, or turn it off. Recordings made before this update are checked the first time you play them.
 - **Recordings copied to Plex as TV shows.** If you copy recordings to your Plex server, they now go into show and season folders, so a TV Shows library lists them as episodes. Copies made earlier are moved there for you.
 
