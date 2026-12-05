@@ -615,6 +615,8 @@ function renderNow(m) {
     const el = espnLeft(f, viewNow());
     if (el >= 0) { clock = `<div class="clock" data-clock="1">${mmss(el)}</div>`; phase = 'Time left in the round'; }
     else phase = /end/i.test(f.detail) ? `<b>${esc(f.detail.replace(/End R/i, 'End of round '))}</b>` : `ESPN: ${esc(f.detail)}`;
+  } else if (u && !u.on) {
+    phase = '<b>Next up</b> · walkouts start shortly';
   } else {
     phase = '<b>Under way</b>';
   }
