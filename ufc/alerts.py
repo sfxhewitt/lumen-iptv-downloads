@@ -31,7 +31,7 @@ APP = "https://is.gd/cagesideufc"
 ESPN_SB = "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard"
 ESPN_FC = "https://site.web.api.espn.com/apis/common/v3/sports/mma/ufc/fightcenter/{}?region=gb&lang=en"
 UFC = "https://d29dxerjsp82wz.cloudfront.net/api/v3"
-UFC_SEED = {"600061665": 1348}
+UFC_SEED = {"600061665": 1348, "600062700": 1352}
 UK = None
 try:
     from zoneinfo import ZoneInfo
