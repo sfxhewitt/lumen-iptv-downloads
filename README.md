@@ -1,14 +1,14 @@
 # lumen-iptv-downloads
 Public downloads of LUMEN IPTV for Android TV and Fire TV. Test builds; no provider credentials included.
 
-## Latest: LUMEN 1.0.338 beta (2 Dec 2026)
+## Latest: LUMEN 1.0.354 beta (6 Dec 2026)
 
 **Download:** https://raw.githubusercontent.com/sfxhewitt/lumen-iptv-downloads/main/LUMEN.apk
 
 This link always gets the newest build, so it never needs changing. Install it over your current LUMEN and your channels, favourites and settings are kept.
 
-- Package: com.portallive.tv, version 1.0.338
-- SHA-256: `33ec2df8f425075b860e095e38ee0107e5afb155b18af796f74be3d78808e3aa`
+- Package: com.portallive.tv, version 1.0.354
+- SHA-256: `902a0fabd3703687e75dfe45ea7cc40f6432a5e90738bbb3f5dad7cad9b5591b`
 - Signed with the same key as the earlier betas, so it updates in place.
 
 ### Install with the Downloader app (Fire TV / Android TV)
@@ -17,7 +17,13 @@ This link always gets the newest build, so it never needs changing. Install it o
 3. Open Downloader, type **is.gd/lumeniptv** in the box (a short link to the address above), then press Go.
 4. Choose **Install** when it asks. You can delete the downloaded file afterwards.
 
-### What's new since 1.0.318
+### What's new since 1.0.338
+- **Each snooker match with its own channel.** When two matches are on at once, LUMEN checks the latest TV listings for each snooker channel every 15 minutes, so LUMEN Home puts each match's score with the channel really showing it. If it can't tell, Home shows the score without a picture rather than guess. TNT Sports 1 also gets its own listings now.
+- **Live pictures that keep going.** LUMEN Home's live picture and multiview pictures reconnect after a dropped connection instead of freezing, and a picture that stands still for 15 seconds starts again by itself.
+- **Close apps from Recent apps on Fire TV.** The X under each app in LUMEN Home's recent apps (press Home twice) now really closes it.
+- **Spotify on LUMEN Home.** The left panel shows what's playing on the TV's Spotify, with the words in time with the song (LUMEN Home 1.0.167 or later; needs notification access, which Fire TV only allows over ADB).
+
+### Also new since 1.0.318
 - **Adverts cut out of copies to Plex.** If you copy recordings to your Plex server, the advert breaks LUMEN finds are now left out of the copy, so it plays straight through in Plex or any other player. Copies already on your server are cut there too, newest first. Settings › Recordings › Adverts › Off leaves them as they are.
 - **Two live snooker matches on LUMEN Home.** When two matches are on at once, LUMEN Home 1.0.156 or later shows the second one's live picture and score in its top-right panel. Each match is matched to its channel from the guide, so the score always goes with the right picture. The second picture needs two free streams on your provider.
 
