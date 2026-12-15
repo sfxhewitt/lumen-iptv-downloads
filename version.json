@@ -1,13 +1,13 @@
 {
-  "versionCode": 354,
-  "versionName": "1.0.354",
-  "url": "https://raw.githubusercontent.com/sfxhewitt/lumen-iptv-downloads/ddcb4c560da8bf755df53c1acae415debab109ef/LUMEN.apk",
-  "size": 18742775,
-  "sha256": "902a0fabd3703687e75dfe45ea7cc40f6432a5e90738bbb3f5dad7cad9b5591b",
+  "versionCode": 361,
+  "versionName": "1.0.361",
+  "url": "https://raw.githubusercontent.com/sfxhewitt/lumen-iptv-downloads/083de3d722b46117c1e0d74232fe6ebd1db5d834/LUMEN.apk",
+  "size": 18746071,
+  "sha256": "8fe1f7ba251e4244ec14e4689472e22f7179d100b3e9bd8ad0e0d27a3f3a7f18",
   "notes": [
-    "Each snooker match with its own channel",
-    "Live pictures that keep going",
-    "Close apps from Recent apps on Fire TV",
-    "Spotify on LUMEN Home"
+    "No sport in Smart Now",
+    "Live now is snooker, boxing, MMA and pool",
+    "Fast forward a recording still being made",
+    "Watch from the start"
   ]
 }
