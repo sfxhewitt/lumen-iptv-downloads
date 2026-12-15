@@ -1,14 +1,14 @@
 # lumen-iptv-downloads
 Public downloads of LUMEN IPTV for Android TV and Fire TV. Test builds; no provider credentials included.
 
-## Latest: LUMEN 1.0.354 beta (6 Dec 2026)
+## Latest: LUMEN 1.0.361 beta (15 Dec 2026)
 
 **Download:** https://raw.githubusercontent.com/sfxhewitt/lumen-iptv-downloads/main/LUMEN.apk
 
 This link always gets the newest build, so it never needs changing. Install it over your current LUMEN and your channels, favourites and settings are kept.
 
-- Package: com.portallive.tv, version 1.0.354
-- SHA-256: `902a0fabd3703687e75dfe45ea7cc40f6432a5e90738bbb3f5dad7cad9b5591b`
+- Package: com.portallive.tv, version 1.0.361
+- SHA-256: `8fe1f7ba251e4244ec14e4689472e22f7179d100b3e9bd8ad0e0d27a3f3a7f18`
 - Signed with the same key as the earlier betas, so it updates in place.
 
 ### Install with the Downloader app (Fire TV / Android TV)
@@ -17,7 +17,13 @@ This link always gets the newest build, so it never needs changing. Install it o
 3. Open Downloader, type **is.gd/lumeniptv** in the box (a short link to the address above), then press Go.
 4. Choose **Install** when it asks. You can delete the downloaded file afterwards.
 
-### What's new since 1.0.338
+### What's new since 1.0.354
+- **No sport in Smart Now.** Smart Now now leaves sport out altogether, live or not, because sport has its own page. It picks films, new episodes, what you record and your favourites.
+- **Live now is snooker, boxing, MMA and pool.** Sports › Live now shows only live snooker, boxing, MMA (UFC included) and pool. Pool is a sport of its own now, in Settings › Sports too.
+- **Fast forward a recording still being made.** Open a programme in Recordings while it's still recording and you can fast forward and rewind through it, up to just behind where the recording has got to.
+- **Watch from the start.** Tune to a channel whose programme LUMEN is recording, and a Watch from the start button shows for a few seconds. Press OK to watch the programme from the beginning.
+
+### Also new since 1.0.338
 - **Each snooker match with its own channel.** When two matches are on at once, LUMEN checks the latest TV listings for each snooker channel every 15 minutes, so LUMEN Home puts each match's score with the channel really showing it. If it can't tell, Home shows the score without a picture rather than guess. TNT Sports 1 also gets its own listings now.
 - **Live pictures that keep going.** LUMEN Home's live picture and multiview pictures reconnect after a dropped connection instead of freezing, and a picture that stands still for 15 seconds starts again by itself.
 - **Close apps from Recent apps on Fire TV.** The X under each app in LUMEN Home's recent apps (press Home twice) now really closes it.
