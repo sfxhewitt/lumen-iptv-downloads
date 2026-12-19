@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TVs</title>
+<meta name="description" content="What each TV in the house is doing right now.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="TVs">
+<link rel="apple-touch-icon" href="../installs/icon-180.png">
+<link rel="icon" type="image/png" href="../installs/icon-180.png">
+<style>
+/* iOS look, like the Installs page: one card per TV, what it's doing first, the details under it. */
+:root{
+  --bg:#f2f2f7; --cell:#ffffff; --sep:rgba(60,60,67,.18); --fg:#000; --muted:rgba(60,60,67,.6); --dim:rgba(60,60,67,.3);
+  --green:#34c759; --orange:#ff9500; --blue:#007aff; --red:#ff3b30; --grey:#8e8e93; --track:rgba(120,120,128,.16);
+  --chip:rgba(118,118,128,.12);
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#000; --cell:#1c1c1e; --sep:rgba(84,84,88,.6); --fg:#fff; --muted:rgba(235,235,245,.6); --dim:rgba(235,235,245,.3);
+    --green:#30d158; --orange:#ff9f0a; --blue:#0a84ff; --red:#ff453a; --grey:#98989d; --track:rgba(120,120,128,.32);
+    --chip:rgba(118,118,128,.24);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;
+  padding:env(safe-area-inset-top,0px) 0 calc(32px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.num{font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+
+header{padding:14px 0 6px;display:flex;align-items:flex-end;gap:12px}
+header .t{flex:1;min-width:0}
+.over{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--muted);text-transform:uppercase}
+h1{margin:2px 0 0;font-size:34px;line-height:1.1;font-weight:700;letter-spacing:.01em}
+.refresh{width:36px;height:36px;border-radius:50%;background:var(--cell);display:grid;place-items:center;color:var(--blue);flex:none;margin-bottom:2px}
+.refresh svg{width:18px;height:18px}
+.refresh.spin svg{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stamp{font-size:13px;color:var(--muted);margin:0 0 16px;display:flex;align-items:center;gap:6px}
+.stamp .live{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
+.stamp .live.off{background:var(--dim)}
+
+.tv{background:var(--cell);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.tv .top{display:flex;align-items:center;gap:10px;padding:13px 16px 0}
+.tv .name{flex:1;min-width:0;font-size:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;padding:3px 9px;border-radius:999px;flex:none}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.playing{color:var(--green);background:color-mix(in srgb,var(--green) 15%,transparent)}
+.pill.paused,.pill.failed{color:var(--orange);background:color-mix(in srgb,var(--orange) 15%,transparent)}
+.pill.on{color:var(--blue);background:color-mix(in srgb,var(--blue) 15%,transparent)}
+.pill.asleep{color:var(--grey);background:var(--chip)}
+.pill.gone{color:var(--red);background:color-mix(in srgb,var(--red) 14%,transparent)}
+.pill.playing::before{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+
+.now{display:flex;gap:13px;padding:12px 16px 14px;align-items:flex-start}
+.art{width:92px;height:52px;border-radius:9px;flex:none;overflow:hidden;background:var(--chip);display:grid;place-items:center;position:relative}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+.art img.logo{object-fit:contain;padding:6px;background:#fff}
+.art .mono{font-weight:800;font-size:20px;color:#fff;letter-spacing:-.02em}
+.what{flex:1;min-width:0}
+.what .app{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.what .title{font-size:17px;font-weight:600;margin-top:1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.what .sub{font-size:15px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.what .quiet{font-size:15px;color:var(--muted);margin-top:2px}
+.bar{height:5px;border-radius:3px;background:var(--track);overflow:hidden;margin-top:9px}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--fg);opacity:.85;width:0}
+.times{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+.also{font-size:13px;color:var(--muted);padding:0 16px 12px;margin-top:-4px}
+.also b{font-weight:600;color:var(--fg)}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 13px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:13px;padding:4px 9px;border-radius:8px;background:var(--chip);white-space:nowrap}
+.chip svg{width:13px;height:13px;flex:none;opacity:.75}
+.chip.warn{color:var(--orange)}
+
+details{border-top:.5px solid var(--sep)}
+summary{list-style:none;display:flex;align-items:center;gap:8px;padding:11px 16px;font-size:15px;cursor:pointer;color:var(--blue)}
+summary::-webkit-details-marker{display:none}
+summary .chev{margin-left:auto;width:14px;height:14px;color:var(--dim);transition:transform .2s}
+details[open] summary .chev{transform:rotate(90deg)}
+.events{padding:0 16px 10px}
+.ev{display:flex;gap:12px;padding:6px 0;font-size:15px;align-items:baseline}
+.ev+.ev{border-top:.5px solid var(--sep)}
+.ev .at{width:64px;flex:none;color:var(--muted);font-size:13px}
+.ev .txt{flex:1;min-width:0}
+.ev .dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px);background:var(--grey)}
+.ev .dot.playing{background:var(--green)} .ev .dot.paused,.ev .dot.failed{background:var(--orange)} .ev .dot.on{background:var(--blue)}
+.ver{font-size:12px;color:var(--muted);padding:0 16px 12px;line-height:1.5}
+
+.empty,.ask{background:var(--cell);border-radius:12px;padding:18px 16px;color:var(--muted);font-size:15px;margin-bottom:26px}
+.ask b{color:var(--fg);display:block;font-size:17px;margin-bottom:4px}
+.ask form{display:flex;gap:8px;margin-top:12px}
+.ask input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:0;border-radius:10px;padding:10px 12px}
+.ask button{color:#fff;background:var(--blue);border-radius:10px;padding:10px 16px;font-weight:600}
+.err{color:var(--red)}
+.again{color:var(--blue);font-weight:600;margin-top:10px;display:inline-block}
+.foot{font-size:13px;color:var(--muted);margin:4px 16px 26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="t"><div class="over">LUMEN</div><h1>TVs</h1></div>
+    <button class="refresh" id="refresh" aria-label="Refresh">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+    </button>
+  </header>
+  <p class="stamp num" id="stamp">Loading…</p>
+  <main id="app"></main>
+</div>
+<script>
+// Each TV reports itself from LUMEN Home (Portal-Live launcher TvReport.kt) to lumen_tv_board, read here with the
+// page key from the link (#k=...). Nothing here reaches the TVs themselves.
+const BOARD = "https://samxshajnvjyarvuqfsf.supabase.co/rest/v1/rpc/lumen_tv_board";
+const PUBLIC_KEY = "sb_publishable_wJCyACOz0jtPh-KjUd9f5w_r8JJOr4o";
+const KEY_STORE = "lumen-tvs-key";
+const MIN = 6e4;
+// A TV on reports at least every 5 minutes, and every 30 while it's asleep.
+const QUIET_AWAKE = 11 * MIN, QUIET_ASLEEP = 65 * MIN;
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const app = document.getElementById("app"), stamp = document.getElementById("stamp"), refreshBtn = document.getElementById("refresh");
+const hm = t => new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+let skew = 0; // the server's clock minus this phone's
+const now = () => Date.now() + skew;
+
+function key() {
+  const m = location.hash.match(/[#&]k=([^&]+)/);
+  if (m) { const k = decodeURIComponent(m[1]); try { localStorage.setItem(KEY_STORE, k); } catch (e) {} return k; }
+  // The Installs page's key opens this page too.
+  try { return localStorage.getItem(KEY_STORE) || localStorage.getItem("lumen-installs-key") || ""; } catch (e) { return ""; }
+}
+
+function clock(ms) {
+  ms = Math.max(0, Math.round(ms / 1000));
+  const h = Math.floor(ms / 3600), m = Math.floor(ms % 3600 / 60), s = ms % 60;
+  return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(s).padStart(2, "0");
+}
+function span(ms) {
+  const m = Math.round(ms / MIN);
+  if (m < 1) return "under a minute";
+  if (m < 60) return m + " min";
+  const h = Math.floor(m / 60), r = m % 60;
+  if (h < 48) return h + " h" + (r && h < 10 ? " " + r + " min" : "");
+  return Math.round(h / 24) + " days";
+}
+function when(t) {
+  const d = new Date(t), today = new Date(now()); today.setHours(0, 0, 0, 0);
+  if (d >= today) return hm(t);
+  if (d >= today - 864e5) return "Yesterday " + hm(t);
+  return d.toLocaleDateString("en-GB", { weekday: "short" }) + " " + hm(t);
+}
+function ago(t) {
+  const s = Math.round((now() - t) / 1000);
+  if (s < 10) return "just now";
+  if (s < 60) return s + " s ago";
+  return span(now() - t) + " ago";
+}
+
+// App tiles when there's no picture.
+const APP_COLOURS = { lumen: "#e8a33d", netflix: "#e50914", youtube: "#ff0033", spotify: "#1db954", plexodus: "#e5a00d", plex: "#e5a00d",
+  "bbc iplayer": "#f54997", iplayer: "#f54997", "channel 4": "#4b4b9b", "lumen home": "#3a3f58", prime: "#1399ff", "prime video": "#1399ff",
+  disney: "#113ccf", "disney+": "#113ccf", itvx: "#0aa9e0", vlc: "#ff8800", tabbeth: "#7a5cff" };
+function mono(appName) {
+  const n = (appName || "?").trim(), c = APP_COLOURS[n.toLowerCase()] || "#636366";
+  const letters = n.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase() || "?";
+  return `<span class="mono" data-bg="${esc(c)}">${esc(letters)}</span>`;
+}
+const httpsOnly = u => typeof u === "string" && /^https:\/\//i.test(u) ? u : "";
+
+const KIND = { live: "Live TV", catchup: "Catch up", recording: "Recording", film: "Film", episode: "Series", multiview: "Multiview" };
+
+// The words for a timeline entry.
+function say(h) {
+  if (!h) return "";
+  const app = h.app || "";
+  const thing = h.title && h.ch ? `${h.title} on ${h.ch}` : h.ch || h.title || "";
+  const extra = !h.ch && h.sub ? ` · ${h.sub}` : "";
+  switch (h.s) {
+    case "asleep": return "Went to sleep";
+    case "on": return app === "LUMEN Home" ? "Home screen" : app ? `${app} open` : "On";
+    case "paused": return `Paused ${thing || app}${extra}` + (thing && app ? ` (${app})` : "");
+    case "failed": return `${thing || app} wouldn't play` + (app ? ` (${app})` : "");
+    default: return thing ? `${thing}${extra}` + (app ? ` (${app})` : "") : `${app} playing`;
+  }
+}
+
+const ICON = {
+  sound: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7"/><path d="M19 5a10 10 0 010 14"/></svg>',
+  bt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3v6H3zM18 14h3v6h-3z"/><path d="M3 15v-3a9 9 0 0118 0v3"/></svg>',
+  muted: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>',
+  wired: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="12" rx="2"/><path d="M8 21h8M12 15v6"/></svg>',
+  wifi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M2 9a15 15 0 0120 0"/><circle cx="12" cy="19.5" r="1"/></svg>',
+  shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+  chip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>',
+  chev: '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+};
+
+let data = null, loading = false, lastOk = 0;
+const openTimelines = new Set();
+
+async function load() {
+  if (loading) return;
+  const k = key();
+  if (!k) { askKey(false); return; }
+  loading = true; refreshBtn.classList.add("spin");
+  try {
+    const sent = Date.now();
+    const r = await fetch(BOARD, { method: "POST", headers: { apikey: PUBLIC_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_key: k }), cache: "no-store" });
+    if (r.status === 401 || r.status === 403) { askKey(true); return; }
+    if (!r.ok) throw new Error("The dashboard answered " + r.status);
+    const d = await r.json();
+    skew = new Date(d.now).getTime() - (sent + Date.now()) / 2;
+    data = d; lastOk = Date.now();
+    render();
+  } catch (e) {
+    if (!data) app.innerHTML = `<div class="empty"><span class="err">Couldn't reach the dashboard.</span> ${esc(e.message || "")}<br><button class="again" id="again">Try again</button></div>`;
+    const again = document.getElementById("again"); if (again) again.onclick = load;
+  } finally { loading = false; refreshBtn.classList.remove("spin"); tickStamp(); }
+}
+
+function tickStamp() {
+  if (!lastOk) { stamp.textContent = data ? "" : stamp.textContent; return; }
+  const stale = Date.now() - lastOk > 45e3;
+  stamp.innerHTML = `<span class="live${stale ? " off" : ""}"></span>${stale ? "Couldn't refresh · last " : "Live · updated "}${esc(hm(lastOk))}`;
+}
+
+function askKey(wrong) {
+  stamp.textContent = "";
+  data = null;
+  app.innerHTML = `<div class="ask"><b>${wrong ? "That key didn't work" : "Enter the page key"}</b>Open this page from the link Claude sent, or paste the key from it.
+    <form id="kf"><input id="ki" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Key"><button>Open</button></form></div>`;
+  document.getElementById("kf").onsubmit = ev => {
+    ev.preventDefault();
+    const v = document.getElementById("ki").value.trim();
+    if (!v) return;
+    try { localStorage.setItem(KEY_STORE, v); } catch (e) {}
+    history.replaceState(null, "", "#k=" + encodeURIComponent(v));
+    load();
+  };
+}
+
+// What a TV is doing, from its last report and how long ago that was.
+function state(tv) {
+  const st = tv.status;
+  if (!st || !tv.reported_at) return { pill: "gone", word: "No reports yet" };
+  const age = now() - new Date(tv.reported_at).getTime();
+  if (!st.awake) return { pill: "asleep", word: "Asleep", quiet: age > QUIET_ASLEEP };
+  if (age > QUIET_AWAKE) return { pill: "gone", word: "Not heard from" };
+  const s = st.head && st.head.s;
+  if (s === "playing") return { pill: "playing", word: st.now && st.now.state === "loading" ? "Starting" : "Playing" };
+  if (s === "paused") return { pill: "paused", word: "Paused" };
+  if (s === "failed") return { pill: "failed", word: "Won't play" };
+  return { pill: "on", word: "On" };
+}
+
+// How long the TV has been doing what it's doing now: the newest timeline entry, or the run of them while asleep.
+function since(tv) {
+  const ev = tv.events || [], head = tv.status && tv.status.head;
+  if (!ev.length || !head) return null;
+  if (JSON.stringify(ev[0].head) !== JSON.stringify(head)) return null;
+  return new Date(ev[0].at).getTime();
+}
+
+function progress(n, reportedAt) {
+  // Live TV: where we are in the programme (minus any pause). Anything else: its position.
+  if (n.kind === "live" && n.startMs && n.endMs > n.startMs) {
+    const at = now() - (n.behindMs || 0);
+    return { frac: (at - n.startMs) / (n.endMs - n.startMs), left: hm(n.startMs), right: hm(n.endMs) };
+  }
+  if (n.durationMs > 0 && n.positionMs >= 0) {
+    const moving = n.state === "playing" ? (now() - reportedAt) * (n.speed || 1) : 0;
+    const pos = Math.min(n.durationMs, n.positionMs + Math.max(0, moving));
+    return { frac: pos / n.durationMs, left: clock(pos), right: "-" + clock(n.durationMs - pos) };
+  }
+  return null;
+}
+
+function render() {
+  if (!data) return;
+  const tvs = data.tvs || [];
+  if (!tvs.length) { app.innerHTML = `<div class="empty">No TVs set up yet.</div>`; return; }
+  app.innerHTML = tvs.map(card).join("") +
+    `<p class="foot">Each TV sends this itself from LUMEN Home when what it's doing changes, and every few minutes while it's on. The page checks for news every 10 seconds.</p>`;
+  app.querySelectorAll("[data-bg]").forEach(el => { el.parentElement.style.background = el.dataset.bg; });
+  app.querySelectorAll("details").forEach(d => d.addEventListener("toggle", () => { d.open ? openTimelines.add(d.dataset.tv) : openTimelines.delete(d.dataset.tv); }));
+  app.querySelectorAll("img").forEach(img => img.addEventListener("error", () => {
+    const box = img.parentElement; box.innerHTML = mono(img.dataset.app); const m = box.querySelector("[data-bg]"); if (m) box.style.background = m.dataset.bg;
+  }));
+  tick();
+}
+
+function card(tv) {
+  const st = tv.status || {}, s = state(tv), reportedAt = tv.reported_at ? new Date(tv.reported_at).getTime() : 0;
+  const from = since(tv);
+  let h = `<section class="tv" data-id="${esc(tv.id)}"><div class="top"><div class="name">${esc(tv.name)}</div><span class="pill ${s.pill}">${esc(s.word)}</span></div>`;
+
+  // What it's doing.
+  const n = st.awake ? st.now : null;
+  if (n && s.pill !== "gone") {
+    const pic = httpsOnly(n.art) || httpsOnly(n.logo);
+    const isLogo = !httpsOnly(n.art) && !!httpsOnly(n.logo);
+    const art = pic ? `<img src="${esc(pic)}" alt="" class="${isLogo ? "logo" : ""}" data-app="${esc(n.app)}" referrerpolicy="no-referrer" loading="lazy">` : mono(n.app);
+    let title, sub;
+    if (n.pkg === "com.portallive.tv" && n.kind !== "multiview") {
+      title = n.title || n.channel || "LUMEN";
+      sub = [n.title ? n.channel : "", n.subtitle].filter(Boolean).join(" · ");
+    } else if (n.kind === "multiview") {
+      title = n.title; sub = n.channel ? "Sound: " + n.channel : "";
+    } else {
+      title = n.title || n.app; sub = n.subtitle || "";
+    }
+    const label = [n.app, KIND[n.kind]].filter(Boolean).join(" · ");
+    const behind = n.behindMs > 30e3 ? `<div class="quiet">${esc(span(n.behindMs))} behind live</div>` : "";
+    const p = progress(n, reportedAt);
+    h += `<div class="now"><div class="art">${art}</div><div class="what"><div class="app">${esc(label)}</div>
+      <div class="title">${esc(title)}</div>${sub ? `<div class="sub">${esc(sub)}</div>` : ""}${behind}
+      ${p ? `<div class="bar"><i data-prog="${esc(tv.id)}"></i></div><div class="times num"><span data-left="${esc(tv.id)}"></span><span data-right="${esc(tv.id)}"></span></div>` : ""}
+      </div></div>`;
+  } else {
+    const front = st.awake && st.front ? st.front.app : "";
+    let line, sub = "";
+    if (!tv.status) line = "Waiting for its first report.";
+    else if (s.pill === "gone") line = "Last heard from " + when(reportedAt) + (front ? `, with ${front} open` : "") + ".";
+    else if (!st.awake) {
+      line = from ? "Asleep since " + when(from) : "Asleep";
+      if (s.quiet) sub = "Last heard from " + when(reportedAt) + " (it may be switched off at the wall or in deep sleep).";
+    } else if (front === "LUMEN Home") line = "On the Home screen";
+    else if (front === "LUMEN") line = "In LUMEN, nothing playing";
+    else line = front ? front + " open, nothing playing" : "On, nothing playing";
+    const mark = st.awake && st.front ? mono(st.front.app) : `<span style="width:22px;height:22px;display:block;color:var(--grey)">${ICON.moon}</span>`;
+    h += `<div class="now"><div class="art">${mark}</div>
+      <div class="what"><div class="app">${esc(st.awake && st.front ? st.front.app : s.word)}</div><div class="title" style="font-weight:500">${esc(line)}</div>${sub ? `<div class="sub" style="white-space:normal">${esc(sub)}</div>` : ""}
+      ${st.awake && from && s.pill !== "gone" ? `<div class="quiet">For ${esc(span(now() - from))}</div>` : ""}</div></div>`;
+  }
+
+  // Something else playing behind (music, say).
+  const others = st.awake ? (st.others || []) : [];
+  if (others.length && s.pill !== "gone") {
+    h += `<div class="also">Also ${others.map(o => `${esc(o.state === "paused" ? "paused" : "playing")}: <b>${esc(o.title || o.app)}</b>${o.subtitle ? " · " + esc(o.subtitle) : ""} (${esc(o.app)})`).join("; ")}</div>`;
+  }
+
+  // The details.
+  const chips = [];
+  const snd = st.sound || {};
+  if (st.awake && snd.output) {
+    const bt = /^Bluetooth/.test(snd.output);
+    const vol = snd.max ? ` · ${snd.muted ? "muted" : Math.round(snd.volume / snd.max * 100) + "%"}` : "";
+    chips.push(`<span class="chip">${snd.muted ? ICON.muted : bt ? ICON.bt : ICON.sound}${esc(snd.output.replace(/^Bluetooth: /, ""))}${esc(vol)}</span>`);
+  }
+  const net = st.net || {};
+  if (net.type) chips.push(`<span class="chip${net.type === "Offline" ? " warn" : ""}">${net.type === "Wi-Fi" ? ICON.wifi : ICON.wired}${esc(net.type)}</span>`);
+  if (net.type) chips.push(`<span class="chip${net.vpn ? "" : " warn"}">${ICON.shield}${net.vpn ? "Tailscale on" : "Tailscale off"}</span>`);
+  const t = st.tv || {};
+  if (t.memMb) chips.push(`<span class="chip${t.memFreeMb < 250 ? " warn" : ""}">${ICON.chip}${esc(t.memFreeMb)} MB free of ${esc((t.memMb / 1024).toFixed(1))} GB</span>`);
+  if (t.upMs) chips.push(`<span class="chip">${ICON.clock}Up ${esc(span(t.upMs + (now() - reportedAt)))}</span>`);
+  if (st.kids) chips.push(`<span class="chip">${ICON.moon}${st.kids.locked ? "Bedtime lock on" : "Bedtime " + esc(hm(st.kids.bedtime))}</span>`);
+  if (chips.length) h += `<div class="chips num">${chips.join("")}</div>`;
+
+  // The timeline.
+  const ev = tv.events || [];
+  if (ev.length) {
+    const open = openTimelines.has(tv.id) ? " open" : "";
+    h += `<details data-tv="${esc(tv.id)}"${open}><summary>Recently${ICON.chev}</summary><div class="events">` +
+      ev.slice(0, 25).map(e => `<div class="ev"><span class="at num">${esc(when(e.at))}</span><span class="dot ${esc((e.head || {}).s || "")}"></span><span class="txt">${esc(say(e.head))}</span></div>`).join("") +
+      `</div></details>`;
+  }
+
+  const a = st.apps || {}, bits = [];
+  if (a.lumen) bits.push("LUMEN " + a.lumen);
+  if (a.home) bits.push("Home " + a.home);
+  if (a.plexodus) bits.push("Plexodus " + a.plexodus);
+  if (a.tailscale) bits.push("Tailscale " + a.tailscale.split("-")[0]);
+  if (t.model) bits.push(t.model + (t.android ? " · Android " + t.android : ""));
+  if (reportedAt) bits.push("reported " + ago(reportedAt));
+  h += `<div class="ver num" data-ver="${esc(tv.id)}">${esc(bits.join(" · "))}</div>`;
+  return h + `</section>`;
+}
+
+// Moves the progress bars and times on between reports.
+function tick() {
+  if (!data) return;
+  for (const tv of data.tvs || []) {
+    const n = tv.status && tv.status.awake ? tv.status.now : null;
+    const bar = app.querySelector(`[data-prog="${CSS.escape(tv.id)}"]`);
+    if (!n || !bar) continue;
+    const p = progress(n, new Date(tv.reported_at).getTime());
+    if (!p) continue;
+    bar.style.width = Math.max(0, Math.min(100, p.frac * 100)).toFixed(2) + "%";
+    app.querySelector(`[data-left="${CSS.escape(tv.id)}"]`).textContent = p.left;
+    app.querySelector(`[data-right="${CSS.escape(tv.id)}"]`).textContent = p.right;
+  }
+}
+
+refreshBtn.onclick = load;
+window.addEventListener("hashchange", load);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+setInterval(() => { if (!document.hidden) load(); }, 10_000);
+setInterval(() => { tick(); tickStamp(); }, 1_000);
+load();
+</script>
+</body>
+</html>
