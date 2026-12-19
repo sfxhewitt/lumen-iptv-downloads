@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>TVs</title>
+<title>Devices</title>
 <meta name="description" content="What each TV in the house is doing right now.">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="TVs">
+<meta name="apple-mobile-web-app-title" content="Devices">
 <link rel="apple-touch-icon" href="../installs/icon-180.png">
 <link rel="icon" type="image/png" href="../installs/icon-180.png">
 <style>
@@ -95,7 +95,7 @@ details[open] summary .chev{transform:rotate(90deg)}
 .ev .at{width:64px;flex:none;color:var(--muted);font-size:13px}
 .ev .txt{flex:1;min-width:0}
 .ev .dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px);background:var(--grey)}
-.ev .dot.playing{background:var(--green)} .ev .dot.paused,.ev .dot.failed{background:var(--orange)} .ev .dot.on{background:var(--blue)}
+.ev .dot.playing{background:var(--green)} .ev .dot.paused,.ev .dot.failed{background:var(--orange)} .ev .dot.on,.ev .dot.here{background:var(--blue)}
 .ver{font-size:12px;color:var(--muted);padding:0 16px 12px;line-height:1.5}
 
 .empty,.ask{background:var(--cell);border-radius:12px;padding:18px 16px;color:var(--muted);font-size:15px;margin-bottom:26px}
@@ -111,7 +111,7 @@ details[open] summary .chev{transform:rotate(90deg)}
 <body>
 <div class="wrap">
   <header>
-    <div class="t"><div class="over">LUMEN</div><h1>TVs</h1></div>
+    <div class="t"><div class="over">LUMEN</div><h1>Devices</h1></div>
     <button class="refresh" id="refresh" aria-label="Refresh">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
     </button>
@@ -171,15 +171,26 @@ function ago(t) {
 // App tiles when there's no picture.
 const APP_COLOURS = { lumen: "#e8a33d", netflix: "#e50914", youtube: "#ff0033", spotify: "#1db954", plexodus: "#e5a00d", plex: "#e5a00d",
   "bbc iplayer": "#f54997", iplayer: "#f54997", "channel 4": "#4b4b9b", "lumen home": "#3a3f58", prime: "#1399ff", "prime video": "#1399ff",
-  disney: "#113ccf", "disney+": "#113ccf", itvx: "#0aa9e0", vlc: "#ff8800", tabbeth: "#7a5cff" };
+  disney: "#113ccf", "disney+": "#113ccf", itvx: "#0aa9e0", vlc: "#ff8800", tabbeth: "#7a5cff",
+  ps5: "#0070d1", ps4: "#0070d1", roblox: "#e2231a", fortnite: "#7b4ce0", minecraft: "#5d9c3f", steam: "#1b2838", discord: "#5865f2",
+  chrome: "#1a73e8", edge: "#0c59a4", firefox: "#ff7139", twitch: "#9146ff" };
 function mono(appName) {
-  const n = (appName || "?").trim(), c = APP_COLOURS[n.toLowerCase()] || "#636366";
-  const letters = n.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase() || "?";
+  const n = (appName || "?").replace(/\s*\(.*\)$/, "").trim() || "?", c = APP_COLOURS[n.toLowerCase()] || "#636366";
+  const words = n.split(/\s+/).filter(Boolean);
+  const letters = (words.length === 1 && words[0].length <= 3 ? words[0] : words.slice(0, 2).map(w => w[0]).join("")).toUpperCase() || "?";
   return `<span class="mono" data-bg="${esc(c)}">${esc(letters)}</span>`;
 }
 const httpsOnly = u => typeof u === "string" && /^https:\/\//i.test(u) ? u : "";
 
-const KIND = { live: "Live TV", catchup: "Catch up", recording: "Recording", film: "Film", episode: "Series", multiview: "Multiview" };
+const KIND = { live: "Live TV", catchup: "Catch up", recording: "Recording", film: "Film", episode: "Series", multiview: "Multiview", game: "Game" };
+
+// Before a device's first report: what it's waiting for.
+const NOT_YET = {
+  tv: "It starts once this TV has the new LUMEN Home, which goes on when nothing is playing on it.",
+  pc: "It starts once the reporter is on this PC.",
+  watched: "Josh's PC checks this one once its reporter is on.",
+};
+const mb = n => n >= 1024 ? (n / 1024).toFixed(1) + " GB" : n + " MB";
 
 // The words for a timeline entry.
 function say(h) {
@@ -189,7 +200,12 @@ function say(h) {
   const extra = !h.ch && h.sub ? ` · ${h.sub}` : "";
   switch (h.s) {
     case "asleep": return "Went to sleep";
-    case "on": return app === "LUMEN Home" ? "Home screen" : app ? `${app} open` : "On";
+    case "locked": return "Locked";
+    case "rest": return "Rest mode";
+    case "off": return "Switched off";
+    case "here": return "On the Wi-Fi";
+    case "away": return "Left the Wi-Fi";
+    case "on": return app === "LUMEN Home" ? "Home screen" : app === "Desktop" ? "Desktop" : app ? `${app} open` : "On";
     case "paused": return `Paused ${thing || app}${extra}` + (thing && app ? ` (${app})` : "");
     case "failed": return `${thing || app} wouldn't play` + (app ? ` (${app})` : "");
     default: return thing ? `${thing}${extra}` + (app ? ` (${app})` : "") : `${app} playing`;
@@ -253,14 +269,24 @@ function askKey(wrong) {
   };
 }
 
-// What a TV is doing, from its last report and how long ago that was.
+// What a device is doing, from its last report and how long ago that was.
 function state(tv) {
-  const st = tv.status;
+  const st = tv.status, kind = tv.kind || "tv";
   if (!st || !tv.reported_at) return { pill: "asleep", word: "Not set up yet" };
   const age = now() - new Date(tv.reported_at).getTime();
-  if (!st.awake) return { pill: "asleep", word: "Asleep", quiet: age > QUIET_ASLEEP };
-  if (age > QUIET_AWAKE) return { pill: "gone", word: "Not heard from" };
   const s = st.head && st.head.s;
+  // Josh's PC reports every few minutes whatever it's doing, and for what it watches.
+  if (kind === "pc" && age > QUIET_AWAKE) return { pill: "asleep", word: "Off or asleep", stale: true };
+  if (tv.by && age > QUIET_AWAKE) return { pill: "gone", word: "Not heard from", stale: true };
+  if (kind === "presence") return s === "here" ? { pill: "on", word: "On the Wi-Fi" } : { pill: "asleep", word: "Not on the Wi-Fi" };
+  if (kind === "console") {
+    if (s === "rest") return { pill: "asleep", word: "Rest mode" };
+    if (s === "off") return { pill: "asleep", word: "Off" };
+    return s === "playing" ? { pill: "playing", word: "Playing" } : { pill: "on", word: "On" };
+  }
+  if (s === "locked") return { pill: "asleep", word: "Locked" };
+  if (!st.awake) return { pill: "asleep", word: "Asleep", quiet: age > QUIET_ASLEEP };
+  if (age > QUIET_AWAKE) return { pill: "gone", word: "Not heard from", stale: true };
   if (s === "playing") return { pill: "playing", word: st.now && st.now.state === "loading" ? "Starting" : "Playing" };
   if (s === "paused") return { pill: "paused", word: "Paused" };
   if (s === "failed") return { pill: "failed", word: "Won't play" };
@@ -292,9 +318,9 @@ function progress(n, reportedAt) {
 function render() {
   if (!data) return;
   const tvs = data.tvs || [];
-  if (!tvs.length) { app.innerHTML = `<div class="empty">No TVs set up yet.</div>`; return; }
+  if (!tvs.length) { app.innerHTML = `<div class="empty">No devices set up yet.</div>`; return; }
   app.innerHTML = tvs.map(card).join("") +
-    `<p class="foot">Each TV sends this itself from LUMEN Home when what it's doing changes, and every few minutes while it's on. The page checks for news every 10 seconds.</p>`;
+    `<p class="foot">Each TV sends this itself from LUMEN Home when what it's doing changes, and every few minutes while it's on. Josh's PC sends its own, and checks the PS5 and the other devices over the home network. The page checks for news every 10 seconds.</p>`;
   app.querySelectorAll("[data-bg]").forEach(el => { el.parentElement.style.background = el.dataset.bg; });
   app.querySelectorAll("details").forEach(d => d.addEventListener("toggle", () => { d.open ? openTimelines.add(d.dataset.tv) : openTimelines.delete(d.dataset.tv); }));
   app.querySelectorAll("img").forEach(img => img.addEventListener("error", () => {
@@ -309,8 +335,9 @@ function card(tv) {
   let h = `<section class="tv" data-id="${esc(tv.id)}"><div class="top"><div class="name">${esc(tv.name)}</div><span class="pill ${s.pill}">${esc(s.word)}</span></div>`;
 
   // What it's doing.
-  const n = st.awake ? st.now : null;
-  if (n && s.pill !== "gone") {
+  const kind = tv.kind || "tv";
+  const n = st.awake && !s.stale ? st.now : null;
+  if (n) {
     const pic = httpsOnly(n.art) || httpsOnly(n.logo);
     const isLogo = !httpsOnly(n.art) && !!httpsOnly(n.logo);
     const art = pic ? `<img src="${esc(pic)}" alt="" class="${isLogo ? "logo" : ""}" data-app="${esc(n.app)}" referrerpolicy="no-referrer" loading="lazy">` : mono(n.app);
@@ -326,30 +353,51 @@ function card(tv) {
     const label = [n.app, KIND[n.kind]].filter(Boolean).join(" · ");
     const behind = n.behindMs > 30e3 ? `<div class="quiet">${esc(span(n.behindMs))} behind live</div>` : "";
     const p = progress(n, reportedAt);
+    // Where there's no position (a game), how long it's been going.
+    const going = !p && from ? `<div class="quiet">For ${esc(span(now() - from))}</div>` : "";
     h += `<div class="now"><div class="art">${art}</div><div class="what"><div class="app">${esc(label)}</div>
-      <div class="title">${esc(title)}</div>${sub ? `<div class="sub">${esc(sub)}</div>` : ""}${behind}
+      <div class="title">${esc(title)}</div>${sub ? `<div class="sub">${esc(sub)}</div>` : ""}${behind}${going}
       ${p ? `<div class="bar"><i data-prog="${esc(tv.id)}"></i></div><div class="times num"><span data-left="${esc(tv.id)}"></span><span data-right="${esc(tv.id)}"></span></div>` : ""}
       </div></div>`;
   } else {
-    const front = st.awake && st.front ? st.front.app : "";
-    let line, sub = "";
-    if (!tv.status) { line = "Waiting for its first report."; sub = "It starts once this TV has the new LUMEN Home, which goes on when nothing is playing on it."; }
-    else if (s.pill === "gone") line = "Last heard from " + when(reportedAt) + (front ? `, with ${front} open` : "") + ".";
+    const front = st.awake && !s.stale && st.front ? st.front.app : "";
+    const head = st.head || {};
+    let line, sub = "", lit = !!front;
+    if (!tv.status) { line = "Waiting for its first report."; sub = NOT_YET[tv.by ? "watched" : kind] || NOT_YET.tv; }
+    else if (s.stale) {
+      line = "Last heard from " + when(reportedAt) + (front ? `, with ${front} open` : "") + ".";
+      if (tv.by) sub = "Josh's PC checks this one, and it isn't reporting (it's off or asleep).";
+    } else if (kind === "presence") {
+      lit = head.s === "here";
+      line = lit ? "On the home Wi-Fi" : from ? "Not on the home Wi-Fi since " + when(from) : "Not on the home Wi-Fi";
+      sub = lit ? "What's on its screen can't be seen from the network." : "Switched off, asleep, or out of the house.";
+    } else if (kind === "console") {
+      line = head.s === "on" ? "On, no game running" : head.s === "rest" ? "In rest mode" + (from ? " since " + when(from) : "")
+        : "Off" + (from ? " since " + when(from) : "");
+      if (head.s === "off") sub = "Or in rest mode with its network switched off.";
+    } else if (head.s === "locked") line = "Locked" + (from ? " since " + when(from) : "");
     else if (!st.awake) {
       line = from ? "Asleep since " + when(from) : "Asleep";
       if (s.quiet) sub = "Last heard from " + when(reportedAt) + " (it may be switched off at the wall or in deep sleep).";
     } else if (front === "LUMEN Home") line = "On the Home screen";
     else if (front === "LUMEN") line = "In LUMEN, nothing playing";
-    else line = front ? front + " open, nothing playing" : "On, nothing playing";
-    const mark = st.awake && st.front ? mono(st.front.app) : `<span style="width:22px;height:22px;display:block;color:var(--grey)">${ICON.moon}</span>`;
+    else if (kind === "pc") {
+      line = front === "Desktop" ? "On the desktop" : front ? front + " open" : "On";
+      const t = st.front && st.front.title;
+      if (t && t !== front) sub = t;
+    }
+    // Not "nothing playing": some apps (Plexodus until its media session) don't say what they play.
+    else line = front ? front + " open" : "On";
+    const mark = lit && kind !== "presence" ? mono(front || tv.name) : `<span style="width:22px;height:22px;display:block;color:var(--grey)">${lit ? ICON.wifi : ICON.moon}</span>`;
+    const showFor = from && !s.stale && (lit || kind === "pc" && head.s === "locked");
     h += `<div class="now"><div class="art">${mark}</div>
-      <div class="what"><div class="app">${esc(st.awake && st.front ? st.front.app : s.word)}</div><div class="title" style="font-weight:500">${esc(line)}</div>${sub ? `<div class="sub" style="white-space:normal">${esc(sub)}</div>` : ""}
-      ${st.awake && from && s.pill !== "gone" ? `<div class="quiet">For ${esc(span(now() - from))}</div>` : ""}</div></div>`;
+      <div class="what"><div class="app">${esc(front || s.word)}</div><div class="title" style="font-weight:500">${esc(line)}</div>${sub ? `<div class="sub" style="white-space:normal">${esc(sub)}</div>` : ""}
+      ${showFor ? `<div class="quiet">For ${esc(span(now() - from))}</div>` : ""}</div></div>`;
   }
 
   // Something else playing behind (music, say).
-  const others = st.awake ? (st.others || []) : [];
-  if (others.length && s.pill !== "gone") {
+  const others = st.awake && !s.stale ? (st.others || []) : [];
+  if (others.length) {
     h += `<div class="also">Also ${others.map(o => `${esc(o.state === "paused" ? "paused" : "playing")}: <b>${esc(o.title || o.app)}</b>${o.subtitle ? " · " + esc(o.subtitle) : ""} (${esc(o.app)})`).join("; ")}</div>`;
   }
 
@@ -363,9 +411,11 @@ function card(tv) {
   }
   const net = st.net || {};
   if (net.type) chips.push(`<span class="chip${net.type === "Offline" ? " warn" : ""}">${net.type === "Wi-Fi" ? ICON.wifi : ICON.wired}${esc(net.type)}</span>`);
-  if (net.type) chips.push(`<span class="chip${net.vpn ? "" : " warn"}">${ICON.shield}${net.vpn ? "Tailscale on" : "Tailscale off"}</span>`);
-  const t = st.tv || {};
-  if (t.memMb) chips.push(`<span class="chip${t.memFreeMb < 250 ? " warn" : ""}">${ICON.chip}${esc(t.memFreeMb)} MB free of ${esc((t.memMb / 1024).toFixed(1))} GB</span>`);
+  if (net.type && net.vpn != null) chips.push(`<span class="chip${net.vpn ? "" : " warn"}">${ICON.shield}${net.vpn ? "Tailscale on" : "Tailscale off"}</span>`);
+  const t = st.tv || {}, pc = st.pc || {};
+  if (pc.cpu != null && !s.stale) chips.push(`<span class="chip${pc.cpu >= 90 ? " warn" : ""}">${ICON.chip}CPU ${esc(pc.cpu)}%</span>`);
+  if (t.memMb) chips.push(`<span class="chip${t.memFreeMb < 250 ? " warn" : ""}">${ICON.chip}${esc(mb(t.memFreeMb))} free of ${esc((t.memMb / 1024).toFixed(1))} GB</span>`);
+  if (st.idleMs >= 5 * MIN && !s.stale && !st.locked) chips.push(`<span class="chip">${ICON.clock}No keyboard or mouse for ${esc(span(st.idleMs + (now() - reportedAt)))}</span>`);
   if (t.upMs) chips.push(`<span class="chip">${ICON.clock}Up ${esc(span(t.upMs + (now() - reportedAt)))}</span>`);
   if (st.kids) chips.push(`<span class="chip">${ICON.moon}${st.kids.locked ? "Bedtime lock on" : "Bedtime " + esc(hm(st.kids.bedtime))}</span>`);
   if (chips.length) h += `<div class="chips num">${chips.join("")}</div>`;
@@ -384,7 +434,11 @@ function card(tv) {
   if (a.home) bits.push("Home " + a.home);
   if (a.plexodus) bits.push("Plexodus " + a.plexodus);
   if (a.tailscale) bits.push("Tailscale " + a.tailscale.split("-")[0]);
+  if (a.reporter) bits.push("reporter " + a.reporter);
   if (t.model) bits.push(t.model + (t.android ? " · Android " + t.android : ""));
+  if (pc.user) bits.push("signed in as " + pc.user);
+  if (st.ip) bits.push(st.ip);
+  if (tv.by) bits.push("checked by Josh's PC");
   if (reportedAt) bits.push("reported " + ago(reportedAt));
   h += `<div class="ver num" data-ver="${esc(tv.id)}">${esc(bits.join(" · "))}</div>`;
   return h + `</section>`;
