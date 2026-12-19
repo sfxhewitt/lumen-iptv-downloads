@@ -383,7 +383,7 @@ function card(tv) {
   if (a.lumen) bits.push("LUMEN " + a.lumen);
   if (a.home) bits.push("Home " + a.home);
   if (a.plexodus) bits.push("Plexodus " + a.plexodus);
-  if (a.tailscale) bits.push("Tailscale " + a.tailscale);
+  if (a.tailscale) bits.push("Tailscale " + a.tailscale.split("-")[0]);
   if (t.model) bits.push(t.model + (t.android ? " · Android " + t.android : ""));
   if (reportedAt) bits.push("reported " + ago(reportedAt));
   h += `<div class="ver num" data-ver="${esc(tv.id)}">${esc(bits.join(" · "))}</div>`;
