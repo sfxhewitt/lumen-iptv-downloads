@@ -256,7 +256,7 @@ function askKey(wrong) {
 // What a TV is doing, from its last report and how long ago that was.
 function state(tv) {
   const st = tv.status;
-  if (!st || !tv.reported_at) return { pill: "gone", word: "No reports yet" };
+  if (!st || !tv.reported_at) return { pill: "asleep", word: "Not set up yet" };
   const age = now() - new Date(tv.reported_at).getTime();
   if (!st.awake) return { pill: "asleep", word: "Asleep", quiet: age > QUIET_ASLEEP };
   if (age > QUIET_AWAKE) return { pill: "gone", word: "Not heard from" };
@@ -333,7 +333,7 @@ function card(tv) {
   } else {
     const front = st.awake && st.front ? st.front.app : "";
     let line, sub = "";
-    if (!tv.status) line = "Waiting for its first report.";
+    if (!tv.status) { line = "Waiting for its first report."; sub = "It starts once this TV has the new LUMEN Home, which goes on when nothing is playing on it."; }
     else if (s.pill === "gone") line = "Last heard from " + when(reportedAt) + (front ? `, with ${front} open` : "") + ".";
     else if (!st.awake) {
       line = from ? "Asleep since " + when(from) : "Asleep";
